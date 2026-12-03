@@ -68,9 +68,12 @@ export function validateContractInput(input: ContractInput): ValidationResult {
     return fail("INVALID_DURATION", "Duration must be greater than 0 minutes.");
   }
   if (duration > MAX_BOOKING_MINUTES) {
+    // Issue #1: name the requested value, the limit and how to fix the input.
+    // Values beyond Number.MAX_SAFE_INTEGER lose precision (e.g. 1e+24), so they are not echoed.
+    const requested = Number.isSafeInteger(duration) ? `Duration of ${duration} minutes` : "Duration";
     return fail(
       "DURATION_TOO_LONG",
-      `Duration cannot be longer than ${MAX_BOOKING_MINUTES} minutes.`,
+      `${requested} is too long. The maximum booking is ${MAX_BOOKING_MINUTES} minutes - please choose between 1 and ${MAX_BOOKING_MINUTES} minutes.`,
     );
   }
 
