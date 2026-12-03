@@ -1,0 +1,17 @@
+$ git diff --stat main..fix/duration-feedback
+ src/contract/contract.ts              |  5 ++-
+ src/contract/durationFeedback.test.ts | 84 +++++++++++++++++++++++++++++++++++
+ 2 files changed, 88 insertions(+), 1 deletion(-)
+
+$ git diff --stat main..fix/duration-feedback -- src/availability.ts src/contract/sharedFixture.ts src/roomData.ts  (expect empty)
+(empty = booking logic and fictional data unchanged)
+
+$ git log --oneline --graph --all
+* b0eecf8 fix(validation): do not echo unsafe large durations (Refs #1)
+* e2f3097 test: regression tests for 121-minute duration feedback (Closes #2, Refs #1)
+* 452e359 fix(validation): clearer feedback for duration over 120 minutes (Refs #1)
+* 6e71bc9 chore: baseline Smart Campus project for Practice #14 (README, .gitignore)
+
+$ git branch -vv
+* fix/duration-feedback b0eecf8 [origin/fix/duration-feedback] fix(validation): do not echo unsafe large durations (Refs #1)
+  main                  6e71bc9 [origin/main] chore: baseline Smart Campus project for Practice #14 (README, .gitignore)

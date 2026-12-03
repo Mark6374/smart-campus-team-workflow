@@ -1,0 +1,63 @@
+# Checks after fix (feature branch) @ fix/duration-feedback e2f3097b45273fd7f54830116ff984d0c4a9c605
+# 2026-12-03 14:24 +05, node v24.13.1, npm 11.8.0
+
+$ npm test
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run
+
+
+ RUN  v2.1.9 /Users/Mark/Desktop/Учеба/Software/practice14/smart-campus-team-workflow
+
+ ✓ src/availability.test.ts (17 tests) 10ms
+ ✓ src/availability.robustness.test.ts (6 tests) 3ms
+ ✓ src/contract/durationFeedback.test.ts (9 tests) 4ms
+ ✓ src/contract/contract.test.ts (19 tests) 6ms
+ ✓ src/explain/explain.regression.test.ts (5 tests) 41ms
+ ✓ src/explain/explain.test.ts (16 tests) 68ms
+
+ Test Files  6 passed (6)
+      Tests  72 passed (72)
+   Start at  14:24:58
+   Duration  948ms (transform 337ms, setup 0ms, collect 661ms, tests 132ms, environment 2ms, prepare 604ms)
+
+exit code: 0
+
+$ npm run typecheck
+
+> vite-react-typescript-starter@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.app.json
+
+exit code: 0
+
+$ npm run lint
+
+> vite-react-typescript-starter@0.0.0 lint
+> eslint .
+
+
+/Users/Mark/Desktop/Учеба/Software/practice14/smart-campus-team-workflow/src/components/Timeline.tsx
+  3:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+✖ 1 problem (0 errors, 1 warning)
+
+exit code: 0
+
+$ npm run build
+
+> vite-react-typescript-starter@0.0.0 build
+> vite build
+
+vite v5.4.8 building for production...
+transforming...
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+✓ 1578 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.71 kB │ gzip:  0.38 kB
+dist/assets/index-CexLPApa.css   16.39 kB │ gzip:  3.84 kB
+dist/assets/index-DuMwUw5W.js   175.94 kB │ gzip: 55.94 kB
+✓ built in 1.67s
+exit code: 0

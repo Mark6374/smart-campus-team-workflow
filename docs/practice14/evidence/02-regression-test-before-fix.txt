@@ -1,0 +1,51 @@
+# Regression test run against BASELINE message (contract.ts from 6e71bc9) - expected to FAIL
+$ npx vitest run src/contract/durationFeedback.test.ts
+
+ RUN  v2.1.9 /Users/Mark/Desktop/Учеба/Software/practice14/smart-campus-team-workflow
+
+ ❯ src/contract/durationFeedback.test.ts (9 tests | 2 failed) 10ms
+   × Issue #2: 121-minute request regression > message names the requested value, the limit and the allowed range 5ms
+     → expected 'Duration cannot be longer than 120 mi…' to contain '121 minutes'
+   × Issue #2: 121-minute request regression > message reflects the actual requested value, not a hard-coded 121 1ms
+     → expected 'Duration cannot be longer than 120 mi…' to contain '180 minutes'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/contract/durationFeedback.test.ts > Issue #2: 121-minute request regression > message names the requested value, the limit and the allowed range
+AssertionError: expected 'Duration cannot be longer than 120 mi…' to contain '121 minutes'
+
+Expected: "121 minutes"
+Received: "Duration cannot be longer than 120 minutes."
+
+ ❯ src/contract/durationFeedback.test.ts:28:21
+     26|   it("message names the requested value, the limit and the allowed ran…
+     27|     const { message } = check("10:30", "121");
+     28|     expect(message).toContain("121 minutes");
+       |                     ^
+     29|     expect(message).toContain("120 minutes");
+     30|     expect(message).toContain("between 1 and 120");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/contract/durationFeedback.test.ts > Issue #2: 121-minute request regression > message reflects the actual requested value, not a hard-coded 121
+AssertionError: expected 'Duration cannot be longer than 120 mi…' to contain '180 minutes'
+
+Expected: "180 minutes"
+Received: "Duration cannot be longer than 120 minutes."
+
+ ❯ src/contract/durationFeedback.test.ts:34:43
+     32| 
+     33|   it("message reflects the actual requested value, not a hard-coded 12…
+     34|     expect(check("10:30", "180").message).toContain("180 minutes");
+       |                                           ^
+     35|   });
+     36| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 7 passed (9)
+   Start at  14:24:49
+   Duration  534ms (transform 48ms, setup 0ms, collect 51ms, tests 10ms, environment 0ms, prepare 147ms)
+
+exit code: 1
