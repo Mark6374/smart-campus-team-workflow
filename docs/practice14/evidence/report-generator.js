@@ -80,7 +80,7 @@ li("No paid background agent was used; Task 8 is a design only.");
 link("GitHub repository (public)", "https://github.com/Mark6374/smart-campus-team-workflow");
 link("Pull request", "https://github.com/Mark6374/smart-campus-team-workflow/pull/3");
 link("Issues", "https://github.com/Mark6374/smart-campus-team-workflow/issues");
-link("Project board (GitHub Projects, private)", "https://github.com/users/Mark6374/projects/1");
+link("Project board (GitHub Projects, public)", "https://github.com/users/Mark6374/projects/1");
 link("Live demo of the base app (Bolt, previous practices)", "https://smart-campus-room-av-l91t.bolt.host");
 p("The change from PR #3 is not deployed: it is not merged yet, and deployment is not part of this practice.");
 
@@ -123,7 +123,7 @@ fig("02b-issue1-acceptance-criteria.jpg", "Issue #1: current/expected behaviour,
 fig("02c-issue1-timeline-links.jpg", "Issue #1 timeline: mentioned in #2, marked as blocking, linked to PR #3, added to the board");
 fig("02d-issue2-blocked-by-1.jpg", "Issue #2 with the 'Blocked by #1' relationship and label tests");
 fig("03a-project-list-status.jpg", "Project table view with owner and status of both issues and the PR");
-fig("03b-project-board.jpg", "Project board view (Todo / In Progress / Done)");
+fig("03b-project-board.jpg", "Public project board view (Todo / In Progress / Done)");
 
 // ---------------- Task 3 ----------------
 h1("3. Task 3. Branch and implement");
@@ -237,13 +237,19 @@ table("Review decision checklist", ["Gate", "Status", "Evidence"], [
   ["Diff is focused; no secrets or unrelated changes", "Yes", "2 files; availability.ts and fixtures unchanged; no secrets"],
   ["Required tests pass and evidence is visible", "Yes", "73 passed; logs in evidence/; screenshots in PR"],
   ["Reviewer questions are answered", "Only AI review so far", "author response comment on PR #3"],
-  ["Human reviewer approves before merge", "**No - no teammate yet**", "Reviewers: No reviews"],
+  ["Human reviewer approves before merge", "**No - no teammate yet**", "Reviewers: No reviews; GitHub shows Merging is blocked"],
   ["Decision", "**NO MERGE**", "PR #3 stays open"],
 ], [36, 22, 42]);
 p("Next steps: find a teammate, add them as a collaborator, request review, answer at least two review comments, merge only after approval, then confirm that #1 and #2 closed automatically and capture the final commit history.");
 p(PENDING
   ? "Branch protection: I prepared a ruleset \"protect-main\" for the default branch (require a pull request with 1 approval, dismiss stale approvals, block force pushes, restrict deletions). GitHub asked for the account password to save it (sudo mode), which the AI assistant must not enter, so at the time of writing the ruleset is **not active yet** and has to be confirmed by me. The merge gate was still respected manually."
   : "Branch protection: a ruleset \"protect-main\" is active on the default branch: pull request required with 1 approval, stale approvals dismissed on new commits, force pushes blocked, deletions restricted. So GitHub itself blocks a merge of PR #3 without a human approval.");
+
+if (!PENDING) {
+  fig("09a-ruleset-protect-main-active.jpg", "Ruleset protect-main is Active on the default branch");
+  fig("09b-ruleset-pr-1-approval.jpg", "Ruleset: pull request required, 1 approval, stale approvals dismissed");
+  fig("09c-pr3-merging-blocked.jpg", "PR #3: 'Review required' and 'Merging is blocked' - GitHub enforces the merge gate");
+}
 
 // ---------------- Evidence matrix ----------------
 h1("10. Evidence matrix");
@@ -259,8 +265,6 @@ table("Team members and contribution", ["ID", "Name", "Role", "Links"], [
 // ---------------- Problems ----------------
 h1("11. Unresolved problems");
 li("No human review and no approval yet - the practice needs at least two students. PR #3 stays open (NO MERGE).");
-li(PENDING ? "Ruleset \"protect-main\" needs my password confirmation on GitHub to become active." : "None for branch protection - the ruleset is active.");
-li("The project board is private (GitHub Projects default). Making it public needs my own confirmation; the issue list and the PR are public.");
 li("There is no CI workflow, so checks are run locally and pasted as evidence; a GitHub Actions workflow with npm test as a required status check would be the next improvement.");
 li("T2 from the AI review: no UI test for the rendered message (only screenshots).");
 
