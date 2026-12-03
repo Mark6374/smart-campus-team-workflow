@@ -33,6 +33,15 @@ describe("Issue #2: 121-minute request regression", () => {
   it("message reflects the actual requested value, not a hard-coded 121", () => {
     expect(check("10:30", "180").message).toContain("180 minutes");
   });
+
+  it("very large values are not echoed with lost precision (AI review finding S2)", () => {
+    for (const huge of ["99999999999999999999", "1000000000000000000000000"]) {
+      const out = check("10:30", huge);
+      expect(out.reasonCode).toBe("DURATION_TOO_LONG");
+      expect(out.message).not.toMatch(/e\+|100000000000000000000/);
+      expect(out.message).toContain("between 1 and 120");
+    }
+  });
 });
 
 describe("Duration boundaries stay unchanged (AC2)", () => {
