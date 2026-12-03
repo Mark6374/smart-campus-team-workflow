@@ -68,9 +68,10 @@ export function validateContractInput(input: ContractInput): ValidationResult {
     return fail("INVALID_DURATION", "Duration must be greater than 0 minutes.");
   }
   if (duration > MAX_BOOKING_MINUTES) {
+    // Issue #1: name the requested value, the limit and how to fix the input.
     return fail(
       "DURATION_TOO_LONG",
-      `Duration cannot be longer than ${MAX_BOOKING_MINUTES} minutes.`,
+      `Duration of ${duration} minutes is too long. The maximum booking is ${MAX_BOOKING_MINUTES} minutes - please choose between 1 and ${MAX_BOOKING_MINUTES} minutes.`,
     );
   }
 
